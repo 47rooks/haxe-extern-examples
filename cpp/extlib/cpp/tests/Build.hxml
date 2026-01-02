@@ -1,0 +1,26 @@
+<xml>
+    <!--
+    This build file builds the unit tests for the extlib.
+    It is run as:
+
+        haxelib run hxcpp Build.xml
+
+    in this directory.
+     -->
+    <files id="tests">
+        <compilerflag value='-I${this_dir}/../mylib' />
+        <compilerflag value="/Zi" if="windows" />
+        <compilerflag value="/std:c++17" if="windows" />
+        <compilerflag value="-std=c++17" if="linux" />
+        <compilerflag value="-g" if="linux" />
+        <file name="${this_dir}/tests.cpp" />
+    </files>
+
+    <target id="default" output="tests" toolid="exe" tool="linker">
+        <outdir name="./x64/Debug" />
+        <objdir name="./obj" />
+        <files id="tests" />
+        <lib name="../mylib/x64/Debug/mylib.lib" if="windows" />
+        <lib name="../mylib/x64/Debug/mylib.a" if="linux" />
+    </target>
+</xml>
