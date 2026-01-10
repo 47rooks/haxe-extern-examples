@@ -51,7 +51,8 @@ class Main {
 			new TestCallbackExamples(),
 			new TestStringExamples(),
 			new TestStdStringExamples(),
-			new TestHeaderCodeExamples()
+			new TestHeaderCodeExamples(),
+			new TestRequire()
 		]);
 		// testArrayExamples();
 	}

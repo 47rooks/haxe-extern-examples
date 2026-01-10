@@ -1,21 +1,12 @@
 #pragma once
 
 #include <string>
+#include "luastate.h"
 // #define HX_WINDOWS
 // #define HXCPP_M64
 // #include "hxcpp.h"
 // #include "hxString.h"
 
-/// <summary>
-/// This lua_State struct is a dummy for the real lua_State and contains
-/// none of the complexity of the real struct because it should not
-/// be required to test passing an array of <paramref name="luaL_Reg"/> structs.
-/// </summary>
-struct lua_State
-{
-	const char *state_name;
-};
-typedef struct lua_State lua_State;
 /// <summary>
 /// The structs below are to simulate the Lua structures needed by the
 /// luaL_setfuncs() function.
@@ -70,4 +61,4 @@ typedef struct NamedFunc
 {
 	const char *name;
 	int (*f)(const char *tag);
-};
+} NamedFunc;

@@ -14,6 +14,7 @@
         <compilerflag value="-std=c++17" if="linux" />
         <compilerflag value="-g" if="linux" />
         <file name="${this_dir}/tests.cpp" />
+        <file name="${this_dir}/testrequirer.cpp" />
     </files>
 
     <target id="default" output="tests" toolid="exe" tool="linker">

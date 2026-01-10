@@ -22,6 +22,7 @@
         <file name="${this_dir}/basictypes.cpp" />
         <file name="${this_dir}/callbackexamples.cpp" />
         <file name="${this_dir}/stringexamples.cpp" />
+        <file name="${this_dir}/require.cpp" />
     </files>
 
     <target id="mylibc" output="mylibc" toolid="static_link" tool="linker">
