@@ -1,23 +1,18 @@
 package;
 
 import LuaState;
-import RequireCtxData;
 
-function is_require_allowed_fn(L:cpp.Star<LuaState>, ctx:cpp.Star<RequireCtxData>, requirer_chunkname:String):Bool {
-	trace('it is me !!!');
-	trace('is_require_allowed_fn called with chunkname: $requirer_chunkname');
-	// Example side effect
-	ctx.number_of_calls += 1;
-	return true;
-}
-
+/**
+ * Requirer context object. This stores the state of the requirer between
+ * API calls from Luau. Luau passes this to each callback function when
+ * invoking operations on the requirer.
+ * 
+ * This is just a simple example.
+ */
 class RequireCtx {
-	public var is_require_allowed:(L:cpp.Star<LuaState>, ctx:cpp.Star<RequireCtxData>, requirer_chunkname:String) -> Bool;
-
-	public var data:RequireCtxData;
+	public var number_of_calls:Int;
 
 	public function new() {
-		data = new RequireCtxData();
-		this.is_require_allowed = is_require_allowed_fn;
+		number_of_calls = 17;
 	}
 }

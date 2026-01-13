@@ -26,14 +26,6 @@ class TestRequire extends utest.Test {
 	// 	var result = ctx.callFunctionPtr(5, 10);
 	// 	trace('Result of function pointer call: $result');
 	// }
-	public function testRequireCtx() {
-		var config = new RequireCtx();
-		// config.is_require_allowed = Function.fromStaticFunction(is_require_allowed_callback);
-		config.is_require_allowed = RequireCtx.is_require_allowed_fn;
-
-		// config.is_require_allowed = is_require_allowed_callback;
-		Assert.notNull(config.is_require_allowed);
-	}
 
 	public function testRequireWithContext() {
 		var ctx = new RequireCtx();
@@ -42,15 +34,12 @@ class TestRequire extends utest.Test {
 		trace('ctx ptr addr ');
 		trace(cpp.Pointer.addressOf(ctx).raw);
 		Require.luaopenRequire(cpp.Pointer.addressOf(L).raw, cpp.Callable.fromStaticFunction(RequireConfigurator.configInit).call,
-			cpp.Pointer.addressOf(ctx).raw);
+			CPPExternUtils.toVoidPointer(ctx));
 
-		// var rv = ctx.is_require_allowed(null, null, null);
-		// trace('rv=${rv}');
-		// Now invoke the is_require_allowed callback via the context
-		Require.invokeIsRequireAllowed(cpp.Pointer.addressOf(L).raw, cpp.Pointer.addressOf(ctx).raw, "test_chunkname");
+		Require.invokeIsRequireAllowed(cpp.Pointer.addressOf(L).raw, "test_chunkname");
 
-		// Verify callback fired by sideeffect in the ctx data.
-		Assert.equals(24, ctx.data.number_of_calls);
+		// Verify callback fired by side-effect in the ctx data.
+		Assert.equals(24, ctx.number_of_calls);
 	}
 	/*
 		   // Function pointer context tests
